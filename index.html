@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verjaardagsverrassing voor Michel</title>
+  <style>
+    :root {
+      --bg-deep: #0b1020;
+      --bg-surface: #131b33;
+      --bg-card: rgba(20, 29, 54, 0.92);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-main: #f5f7ff;
+      --text-muted: #b7c2e2;
+      --gold: #fbbf24;
+      --gold-bright: #fde68a;
+      --gold-deep: #d97706;
+      --accent-rose: #fb7185;
+      --accent-teal: #2dd4bf;
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --warning: #fcd34d;
+      --warning-bg: rgba(251, 191, 36, 0.13);
+      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.5);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 32px);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.11), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(251, 113, 133, 0.12), transparent 45%);
+      position: relative;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 600px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 5vw, 38px);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+    }
+
+    /* Gate Screen */
+    .warning-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--warning-bg);
+      border: 1px solid rgba(252, 211, 77, 0.38);
+      color: #fef3c7;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .warning-banner strong {
+      color: var(--gold-bright);
+    }
+
+    .warning-icon {
+      flex: 0 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .sentence-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 12, 26, 0.78);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sentence-input::placeholder {
+      color: rgba(183, 194, 226, 0.48);
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.18);
+    }
+
+    .sentence-input.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.16);
+    }
+
+    .feedback-box {
+      min-height: 24px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .feedback-box.is-error {
+      background: var(--danger-bg);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+      padding: 12px 14px;
+    }
+
+    .feedback-box.is-warn {
+      background: var(--warning-bg);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      padding: 10px 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 1.04rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #181305;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Wheel Screen */
+    .wheel-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: min(100%, 360px);
+      aspect-ratio: 1 / 1;
+      margin: 10px auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 34px;
+      height: 42px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .wheel-rotor {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform;
+      filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .loss-banner {
+      display: none;
+      margin: 0 0 18px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(248, 113, 113, 0.15);
+      border: 1.5px solid rgba(248, 113, 113, 0.55);
+      text-align: center;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .loss-banner.is-visible {
+      display: block;
+    }
+
+    .loss-title {
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 900;
+      color: #fca5a5;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .loss-sub {
+      color: #fee2e2;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Intense Glitch, Screen Tear & Realistic Crash */
+    .glitch-scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      opacity: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0px,
+        rgba(255, 255, 255, 0) 2px,
+        rgba(0, 255, 213, 0.13) 3px,
+        rgba(255, 0, 95, 0.13) 4px
+      );
+      mix-blend-mode: screen;
+    }
+
+    .tear-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      pointer-events: none;
+      overflow: hidden;
+      display: none;
+    }
+
+    .tear-layer.is-active {
+      display: block;
+    }
+
+    .tear-bar {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      mix-blend-mode: difference;
+    }
+
+    .crash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 5vw, 40px);
+      background: #202124;
+      color: #e8eaed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .crash-screen.is-active {
+      display: flex;
+    }
+
+    .crash-screen.is-blackout {
+      background: #000000;
+    }
+
+    .crash-screen.is-blackout .crash-inner {
+      opacity: 0;
+    }
+
+    .crash-inner {
+      width: 100%;
+      max-width: 560px;
+      text-align: left;
+    }
+
+    .crash-icon {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 22px;
+      color: #9aa0a6;
+    }
+
+    .crash-title {
+      font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+      font-weight: 500;
+      color: #e8eaed;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .crash-desc {
+      font-size: 0.96rem;
+      color: #bdc1c6;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .crash-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #9aa0a6;
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+
+    .crash-fake-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .crash-reload-btn {
+      padding: 8px 18px;
+      border-radius: 4px;
+      border: none;
+      background: #8ab4f8;
+      color: #202124;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: not-allowed;
+      opacity: 0.88;
+    }
+
+    .crash-details-btn {
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: 1px solid #5f6368;
+      background: transparent;
+      color: #8ab4f8;
+      font-size: 0.88rem;
+      font-weight: 500;
+      font-family: inherit;
+    }
+
+    .crash-log {
+      background: #17181b;
+      border: 1px solid #3c4043;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      color: #9aa0a6;
+      min-height: 104px;
+      overflow: hidden;
+    }
+
+    .crash-log-line {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .crash-log-line.is-error {
+      color: #f28b82;
+    }
+
+    .crash-log-line.is-override {
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .crash-override-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1.5px solid #2dd4bf;
+      color: #2dd4bf;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 2px 0 #fb7185, -2px 0 #38bdf8;
+      box-shadow: -4px 0 0 rgba(255, 0, 98, 0.7), 4px 0 0 rgba(0, 240, 255, 0.7);
+    }
+
+    .crash-override-banner.is-visible {
+      display: block;
+    }
+
+    .crt-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+      background: #ffffff;
+      opacity: 0;
+    }
+
+    .crt-flash.is-active {
+      animation: crtFlashOut 0.48s ease-out forwards;
+    }
+
+    body.is-glitching .glitch-scanlines {
+      opacity: 1;
+      animation: scanlineShift 0.1s linear infinite;
+    }
+
+    body.is-glitching .app-shell,
+    body.is-glitching .crash-inner {
+      animation:
+        cardJitter 0.08s steps(2, end) infinite,
+        chromaticHue 0.18s steps(3, end) infinite;
+    }
+
+    body.is-glitching .card {
+      box-shadow:
+        -6px 0 0 rgba(255, 0, 98, 0.72),
+        6px 0 0 rgba(0, 240, 255, 0.72),
+        0 20px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    @keyframes crtFlashOut {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes cardJitter {
+      0% { transform: translate(0, 0) skew(0deg); }
+      20% { transform: translate(-5px, 3px) skew(-1.1deg); }
+      40% { transform: translate(5px, -3px) skew(1.3deg); }
+      60% { transform: translate(-4px, -2px) skew(0.6deg); }
+      80% { transform: translate(4px, 4px) skew(-0.9deg); }
+      100% { transform: translate(0, 0) skew(0deg); }
+    }
+
+    @keyframes chromaticHue {
+      0% { filter: hue-rotate(0deg) contrast(1.2) saturate(1.5); }
+      33% { filter: hue-rotate(95deg) contrast(1.55) saturate(2.2); }
+      66% { filter: hue-rotate(-115deg) contrast(1.4) saturate(2.0); }
+      100% { filter: hue-rotate(15deg) contrast(1.25) saturate(1.6); }
+    }
+
+    @keyframes scanlineShift {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 16px; }
+    }
+
+    /* Voucher Screen */
+    .voucher-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.38);
+      color: #99f6e4;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .voucher-box {
+      border-radius: 20px;
+      border: 1.5px dashed rgba(251, 191, 36, 0.55);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.1) 0%, rgba(15, 23, 42, 0.78) 55%);
+      padding: clamp(16px, 4vw, 24px);
+      margin: 18px 0 20px;
+    }
+
+    .prize-title {
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin: 0 0 14px;
+      text-align: center;
+    }
+
+    .prize-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(8, 12, 26, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .prize-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 12px;
+      display: block;
+      border-radius: 15px;
+    }
+
+    .claim-hint {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #ccfbf1;
+      font-size: 0.94rem;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .prize-media-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+
+    .prize-media-fallback.is-visible {
+      display: flex;
+    }
+
+    .prize-media-fallback .gift-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(8, 12, 26, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .code-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .code-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: clamp(1.05rem, 3.6vw, 1.25rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      width: auto;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fallback-note {
+      margin: 14px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .fallback-note strong {
+      color: var(--text-main);
+    }
+
+    .confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(183, 194, 226, 0.68);
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        border-radius: 20px;
+        padding: 20px 16px;
+      }
+
+      .code-row {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .copy-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div class="glitch-scanlines" aria-hidden="true"></div>
+  <div id="tearLayer" class="tear-layer" aria-hidden="true"></div>
+  <div id="crtFlash" class="crt-flash" aria-hidden="true"></div>
+
+  <div id="crashScreen" class="crash-screen" role="alert" aria-live="assertive">
+    <div class="crash-inner">
+      <svg class="crash-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M10 6h20l10 10v24a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M30 6v10h10" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M16 21l4 4m0-4l-4 4M28 21l4 4m0-4l-4 4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M18 34c2-2.5 10-2.5 12 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <h2 id="crashTitle" class="crash-title">Oeps! Deze pagina is gecrasht.</h2>
+      <p id="crashDesc" class="crash-desc">
+        Er is een fatale fout opgetreden bij het verwerken van de uitslag op <strong>michel.mystichero.eu</strong>.
+      </p>
+      <div id="crashCode" class="crash-code">Foutcode: STATUS_ACCESS_VIOLATION (0xC0000005)</div>
+
+      <div class="crash-fake-actions">
+        <button type="button" class="crash-reload-btn" disabled>Opnieuw laden</button>
+        <span class="crash-details-btn">Technische details</span>
+      </div>
+
+      <div id="crashLog" class="crash-log" aria-live="polite"></div>
+      <div id="crashOverrideBanner" class="crash-override-banner">
+        OVERRIDE ACTIEF // NEP-CRASH UITGESCHAKELD — ECHTE PRIJS HERSTELLEN...
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <div class="brand-tag">Verjaardagsverrassing • Michel</div>
+
+    <section class="card">
+      <!-- STAP 1: WOORDZOEKER-POORT -->
+      <div id="gateScreen" class="screen is-active">
+        <h1>Gefeliciteerd, pap!</h1>
+        <p>
+          Je hebt het bijna gehaald. Vul hieronder de geheime zin in die je hebt gevonden in jouw
+          <strong>woordzoeker</strong> om jouw verrassing te ontgrendelen.
+        </p>
+
+        <div class="warning-banner" role="note">
+          <span class="warning-icon" aria-hidden="true">⚠️</span>
+          <div>
+            <strong>Let op:</strong> schrijf de hele zin uitsluitend in <strong>kleine letters</strong>
+            (geen hoofdletters) en vergeet eventuele leestekens niet precies over te nemen.
+          </div>
+        </div>
+
+        <form id="gateForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="sentenceInput">Geheime zin uit de woordzoeker</label>
+            <input
+              id="sentenceInput"
+              class="sentence-input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="typ hier de geheime zin in kleine letters..."
+              aria-describedby="gateFeedback"
+              required
+            />
+          </div>
+
+          <div id="gateFeedback" class="feedback-box" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary">
+            Controleer geheime zin
+          </button>
+        </form>
+      </div>
+
+      <!-- STAP 2 & 3: RAD VAN FORTUIN + FAKE-OUT VERLIES -->
+      <div id="wheelScreen" class="screen">
+        <div class="wheel-header">
+          <h2>Het Verjaardagsrad</h2>
+          <p id="wheelIntro">
+            Top gedaan! De geheime zin klopt. Draai nu aan het Rad van Fortuin en ontdek wat je hebt gewonnen!
+          </p>
+        </div>
+
+        <div class="wheel-stage">
+          <svg class="wheel-pointer" viewBox="0 0 36 44" aria-hidden="true">
+            <path
+              d="M18 42 L4 14 A14 14 0 1 1 32 14 Z"
+              fill="#fbbf24"
+              stroke="#181305"
+              stroke-width="2.5"
+            />
+            <circle cx="18" cy="14" r="5" fill="#181305" />
+          </svg>
+
+          <div id="wheelRotor" class="wheel-rotor">
+            <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Rad van Fortuin"></svg>
+          </div>
+        </div>
+
+        <div id="lossBanner" class="loss-banner" aria-live="assertive">
+          <div id="lossTitle" class="loss-title">JE WINT NIKS!</div>
+          <p id="lossSub" class="loss-sub">Het rad stopte op een leeg vakje... Helaas pindakaas!</p>
+        </div>
+
+        <button id="spinBtn" type="button" class="btn btn-primary">
+          Draai aan het rad!
+        </button>
+      </div>
+
+      <!-- STAP 4: VOUCHER ONTHULLING -->
+      <div id="voucherScreen" class="screen">
+        <div class="voucher-badge">Systeemfout hersteld • Echte prijs ontgrendeld</div>
+        <h2>Grapje! Natuurlijk win je wel iets!</h2>
+        <p>
+          Dat "niks"-rad was maar om je te plagen. Hier is jouw echte verjaardagscadeau, pap:
+        </p>
+
+        <div class="voucher-box">
+          <h3 id="prizeTitle" class="prize-title"></h3>
+
+          <div class="prize-media">
+            <img id="prizeImage" alt="Afbeelding van de Bioscoop bon voor jou en mij!" />
+            <div id="prizeImageFallback" class="prize-media-fallback">
+              <span class="gift-emoji" aria-hidden="true">🎁</span>
+              <span id="prizeFallbackText"></span>
+            </div>
+          </div>
+
+          <p id="claimHint" class="claim-hint"></p>
+
+          <div class="code-row">
+            <div class="code-meta">
+              <span class="code-label">Wachtwoord om te claimen</span>
+              <span id="voucherCode" class="code-value"></span>
+            </div>
+            <button id="copyCodeBtn" type="button" class="btn btn-secondary copy-btn">
+              Kopieer code
+            </button>
+          </div>
+        </div>
+
+        <div class="actions-stack">
+          <a id="redeemBtn" class="btn btn-primary" href="#">
+            Verzilver prijs per e-mail
+          </a>
+        </div>
+
+        <p id="emailFallbackNote" class="fallback-note"></p>
+      </div>
+    </section>
+
+    <div class="footer-note">michel.mystichero.eu • Speciaal gemaakt voor jouw verjaardag</div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATIE — Pas hier eenvoudig alle teksten, links en codes aan
+    // =========================================================================
+    const CONFIG = {
+      secretSentence: "jij bent echt lief super en top, vader.",
+      recipientEmail: "contact@mystichero.eu",
+      prizeTitle: "Bioscoop bon voor jou en mij!",
+      prizeImage: "https://nationale-bioscoopbon.stream.prepr.io/6hyotv0lvrim/w_2648/nbb-cadeaukaart-logogeentagline.png",
+      voucherCode: "BIOSCOOPBON",
+      claimNote: "Claim deze bon wanneer jij naar de film wilt gaan! Laat maar weten welke film en wanneer, dan gaan we samen.",
+      wheelSlices: [
+        "NIKS",
+        "0 PUNTEN",
+        "PECH GEHAD",
+        "LEEG",
+        "MIS",
+        "PROBEER OPNIEUW"
+      ],
+      lossMessage: "JE WINT NIKS!",
+      emailSubject: "Verjaardagsvoucher verzilveren: [PRIZE_TITLE]"
+    };
+
+    // =========================================================================
+    // APPLICATIELOGICA
+    // =========================================================================
+    (function () {
+      const gateScreen = document.getElementById("gateScreen");
+      const wheelScreen = document.getElementById("wheelScreen");
+      const voucherScreen = document.getElementById("voucherScreen");
+
+      const gateForm = document.getElementById("gateForm");
+      const sentenceInput = document.getElementById("sentenceInput");
+      const gateFeedback = document.getElementById("gateFeedback");
+
+      const wheelSvg = document.getElementById("wheelSvg");
+      const wheelRotor = document.getElementById("wheelRotor");
+      const spinBtn = document.getElementById("spinBtn");
+      const wheelIntro = document.getElementById("wheelIntro");
+      const lossBanner = document.getElementById("lossBanner");
+      const lossTitle = document.getElementById("lossTitle");
+      const lossSub = document.getElementById("lossSub");
+
+      const crashScreen = document.getElementById("crashScreen");
+      const crashLog = document.getElementById("crashLog");
+      const crashOverrideBanner = document.getElementById("crashOverrideBanner");
+      const tearLayer = document.getElementById("tearLayer");
+      const crtFlash = document.getElementById("crtFlash");
+
+      const prizeTitleEl = document.getElementById("prizeTitle");
+      const prizeImageEl = document.getElementById("prizeImage");
+      const prizeImageFallback = document.getElementById("prizeImageFallback");
+      const prizeFallbackText = document.getElementById("prizeFallbackText");
+      const claimHintEl = document.getElementById("claimHint");
+      const voucherCodeEl = document.getElementById("voucherCode");
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+      const redeemBtn = document.getElementById("redeemBtn");
+      const emailFallbackNote = document.getElementById("emailFallbackNote");
+      const confettiCanvas = document.getElementById("confettiCanvas");
+
+      let currentRotation = 0;
+      let isSpinning = false;
+      let audioCtx = null;
+
+      function getAudioContext() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "triangle", volume = 0.06) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(volume, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + duration);
+        } catch {
+          // Negeer audio-fouten op restrictieve browsers
+        }
+      }
+
+      function playNoiseBurst(duration = 0.18, volume = 0.06) {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        try {
+          const sampleCount = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < sampleCount; i++) {
+            data[i] = (Math.random() * 2 - 1) * 0.7;
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1100;
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(volume, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start();
+        } catch {
+          // Negeer audio-fouten
+        }
+      }
+
+      function showScreen(target) {
+        [gateScreen, wheelScreen, voucherScreen].forEach((el) => {
+          el.classList.toggle("is-active", el === target);
+        });
+      }
+
+      function setGateFeedback(message, kind) {
+        gateFeedback.textContent = message;
+        gateFeedback.className = "feedback-box";
+        sentenceInput.classList.remove("has-error");
+        if (kind === "error") {
+          gateFeedback.classList.add("is-error");
+          sentenceInput.classList.add("has-error");
+        } else if (kind === "warn") {
+          gateFeedback.classList.add("is-warn");
+        }
+      }
+
+      // Live controle op hoofdletters
+      sentenceInput.addEventListener("input", () => {
+        const val = sentenceInput.value;
+        if (/\p{Lu}/u.test(val)) {
+          setGateFeedback(
+            "Let op: je typt nu hoofdletters! Zet alle letters in kleine letters (geen hoofdletters).",
+            "warn"
+          );
+        } else if (gateFeedback.classList.contains("is-warn") || gateFeedback.classList.contains("is-error")) {
+          setGateFeedback("", "");
+        }
+      });
+
+      gateForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const rawValue = sentenceInput.value;
+        const trimmed = rawValue.trim();
+
+        if (!trimmed) {
+          setGateFeedback("Vul eerst de geheime zin uit de woordzoeker in.", "error");
+          sentenceInput.focus();
+          return;
+        }
+
+        if (/\p{Lu}/u.test(trimmed)) {
+          setGateFeedback(
+            "Gebruik alleen kleine letters! Pas de hoofdletters aan en probeer het opnieuw.",
+            "error"
+          );
+          sentenceInput.focus();
+          return;
+        }
+
+        if (trimmed === CONFIG.secretSentence) {
+          setGateFeedback("", "");
+          playTone(587.33, 0.14, "sine", 0.08);
+          setTimeout(() => playTone(880, 0.2, "sine", 0.08), 110);
+          showScreen(wheelScreen);
+          return;
+        }
+
+        if (trimmed.toLowerCase() + "." === CONFIG.secretSentence) {
+          setGateFeedback(
+            "Bijna goed! Vergeet de punt (.) aan het einde van de zin niet.",
+            "error"
+          );
+          sentenceInput.focus();
+          return;
+        }
+
+        if (trimmed.replace(/[.,]/g, "") === CONFIG.secretSentence.replace(/[.,]/g, "")) {
+          setGateFeedback(
+            "Bijna goed! Controleer de leestekens (zoals de komma en de punt).",
+            "error"
+          );
+          sentenceInput.focus();
+          return;
+        }
+
+        setGateFeedback(
+          "Dat is nog niet de juiste zin. Controleer de letters uit de woordzoeker, let op spaties en leestekens en schrijf alles in kleine letters.",
+          "error"
+        );
+        sentenceInput.focus();
+      });
+
+      // Bouw het Rad van Fortuin (SVG)
+      function renderWheel() {
+        const slices = CONFIG.wheelSlices;
+        const count = slices.length;
+        const sliceAngle = 360 / count;
+        const cx = 200;
+        const cy = 200;
+        const radius = 176;
+        const colors = [
+          "#1f2b4d",
+          "#2b1e3d",
+          "#193446",
+          "#362135",
+          "#1d2948",
+          "#2d243b"
+        ];
+
+        wheelSvg.innerHTML = "";
+
+        // Buitenring
+        const outerRing = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        outerRing.setAttribute("cx", cx);
+        outerRing.setAttribute("cy", cy);
+        outerRing.setAttribute("r", "192");
+        outerRing.setAttribute("fill", "#0c1224");
+        outerRing.setAttribute("stroke", "#fbbf24");
+        outerRing.setAttribute("stroke-width", "6");
+        wheelSvg.appendChild(outerRing);
+
+        for (let i = 0; i < count; i++) {
+          // Slice 0 gecentreerd op 12 uur (-90 graden)
+          const centerDeg = -90 + i * sliceAngle;
+          const startDeg = centerDeg - sliceAngle / 2;
+          const endDeg = centerDeg + sliceAngle / 2;
+
+          const startRad = (startDeg * Math.PI) / 180;
+          const endRad = (endDeg * Math.PI) / 180;
+
+          const x1 = cx + radius * Math.cos(startRad);
+          const y1 = cy + radius * Math.sin(startRad);
+          const x2 = cx + radius * Math.cos(endRad);
+          const y2 = cy + radius * Math.sin(endRad);
+
+          const largeArc = sliceAngle > 180 ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          path.setAttribute("fill", colors[i % colors.length]);
+          path.setAttribute("stroke", "rgba(251, 191, 36, 0.45)");
+          path.setAttribute("stroke-width", "2");
+          wheelSvg.appendChild(path);
+
+          // Tekst langs de straal plaatsen
+          const textGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          textGroup.setAttribute("transform", `rotate(${i * sliceAngle} ${cx} ${cy})`);
+
+          const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          label.setAttribute("x", cx);
+          label.setAttribute("y", cy - 103);
+          label.setAttribute("text-anchor", "middle");
+          label.setAttribute("dominant-baseline", "middle");
+          label.setAttribute("fill", i % 2 === 0 ? "#fde68a" : "#fca5a5");
+          label.setAttribute("font-size", slices[i].length > 12 ? "11.5" : slices[i].length > 8 ? "13.5" : "15");
+          label.setAttribute("font-weight", "800");
+          label.setAttribute("letter-spacing", "0.04em");
+          label.setAttribute("transform", `rotate(-90 ${cx} ${cy - 103})`);
+          label.textContent = slices[i];
+
+          textGroup.appendChild(label);
+          wheelSvg.appendChild(textGroup);
+        }
+
+        // Decoratieve lichtpuntjes op de rand
+        for (let i = 0; i < count * 2; i++) {
+          const deg = -90 + i * (360 / (count * 2));
+          const rad = (deg * Math.PI) / 180;
+          const bx = cx + 184 * Math.cos(rad);
+          const by = cy + 184 * Math.sin(rad);
+
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          dot.setAttribute("cx", bx.toFixed(2));
+          dot.setAttribute("cy", by.toFixed(2));
+          dot.setAttribute("r", "4");
+          dot.setAttribute("fill", i % 2 === 0 ? "#fde68a" : "#fb7185");
+          wheelSvg.appendChild(dot);
+        }
+
+        // Middenknop van het rad
+        const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        hub.setAttribute("cx", cx);
+        hub.setAttribute("cy", cy);
+        hub.setAttribute("r", "26");
+        hub.setAttribute("fill", "#fbbf24");
+        hub.setAttribute("stroke", "#0c1224");
+        hub.setAttribute("stroke-width", "5");
+        wheelSvg.appendChild(hub);
+
+        const hubText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        hubText.setAttribute("x", cx);
+        hubText.setAttribute("y", cy + 1);
+        hubText.setAttribute("text-anchor", "middle");
+        hubText.setAttribute("dominant-baseline", "middle");
+        hubText.setAttribute("fill", "#181305");
+        hubText.setAttribute("font-size", "12");
+        hubText.setAttribute("font-weight", "900");
+        hubText.textContent = "RAD";
+        wheelSvg.appendChild(hubText);
+      }
+
+      function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+        spinBtn.textContent = "Het rad draait...";
+        lossBanner.classList.remove("is-visible");
+        wheelIntro.textContent = "Even geduld... Waar blijft de wijzer stilstaan?";
+
+        const slices = CONFIG.wheelSlices;
+        const sliceAngle = 360 / slices.length;
+        const targetIndex = Math.floor(Math.random() * slices.length);
+
+        // Bereken rotatie zodat slice `targetIndex` precies onder de bovenste wijzer (0 deg) stopt
+        const desiredMod = (360 - targetIndex * sliceAngle) % 360;
+        const currentMod = ((currentRotation % 360) + 360) % 360;
+        const extraTurns = 6 * 360;
+        const delta = ((desiredMod - currentMod + 360) % 360) + extraTurns;
+        const startRotation = currentRotation;
+        const targetRotation = currentRotation + delta;
+
+        const duration = 4200;
+        const startTime = performance.now();
+        let lastTickStep = -1;
+
+        function easeOutQuint(t) {
+          return 1 - Math.pow(1 - t, 5);
+        }
+
+        function animateSpin(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeOutQuint(progress);
+          currentRotation = startRotation + delta * eased;
+          wheelRotor.style.transform = `rotate(${currentRotation.toFixed(2)}deg)`;
+
+          const tickStep = Math.floor(currentRotation / sliceAngle);
+          if (tickStep !== lastTickStep && progress < 0.98) {
+            lastTickStep = tickStep;
+            playTone(320 + (1 - progress) * 160, 0.035, "square", 0.025);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(animateSpin);
+          } else {
+            currentRotation = targetRotation;
+            const landedLabel = slices[targetIndex];
+            onWheelStopped(landedLabel);
+          }
+        }
+
+        requestAnimationFrame(animateSpin);
+      }
+
+      function onWheelStopped(landedLabel) {
+        // Fake-out verlies tonen
+        lossTitle.textContent = CONFIG.lossMessage;
+        lossSub.textContent = `Het rad stopte op "${landedLabel}". Helaas, geen prijs!`;
+        lossBanner.classList.add("is-visible");
+        wheelIntro.textContent = "Oei... dat ziet er niet best uit.";
+        spinBtn.textContent = "Helaas...";
+
+        // Droevige fake-out toon
+        playTone(260, 0.18, "sawtooth", 0.05);
+        setTimeout(() => playTone(195, 0.34, "sawtooth", 0.05), 180);
+
+        // Korte pauze zodat hij de fake-out ziet, daarna intens glitch-effect
+        setTimeout(triggerGlitchSequence, 1850);
+      }
+
+      function spawnTearBars() {
+        tearLayer.innerHTML = "";
+        const count = 5 + Math.floor(Math.random() * 6);
+        for (let i = 0; i < count; i++) {
+          const bar = document.createElement("div");
+          bar.className = "tear-bar";
+          bar.style.top = `${Math.random() * 96}%`;
+          bar.style.height = `${2 + Math.random() * 18}px`;
+          bar.style.transform = `translateX(${(Math.random() - 0.5) * 24}px)`;
+          bar.style.background = Math.random() > 0.5
+            ? "rgba(0, 240, 255, 0.22)"
+            : "rgba(255, 0, 98, 0.22)";
+          tearLayer.appendChild(bar);
+        }
+      }
+
+      function appendCrashLine(text, kind = "") {
+        const line = document.createElement("p");
+        line.className = `crash-log-line${kind ? ` ${kind}` : ""}`;
+        line.textContent = text;
+        crashLog.appendChild(line);
+      }
+
+      function triggerGlitchSequence() {
+        // Fase 1: Rad hapert, tekst corrumpeert en scherm scheurt
+        document.body.classList.add("is-glitching");
+        tearLayer.classList.add("is-active");
+        spawnTearBars();
+        playNoiseBurst(0.24, 0.08);
+        playTone(64, 0.45, "sawtooth", 0.06);
+
+        const corruptTexts = ["JE WINT N█KS!", "ERR_NUL█_PTR", "0xC0000005 // FOUT"];
+        let corruptIdx = 0;
+        const preTearTimer = setInterval(() => {
+          spawnTearBars();
+          lossTitle.textContent = corruptTexts[corruptIdx % corruptTexts.length];
+          wheelIntro.textContent = "█▒░ FATALE SYSTEEMFOUT IN RAD_UITKOMST.JS ░▒█";
+          corruptIdx++;
+        }, 120);
+
+        // Fase 2: Korte blackout en daarna realistisch browser-crashscherm
+        setTimeout(() => {
+          clearInterval(preTearTimer);
+          tearLayer.classList.remove("is-active");
+          tearLayer.innerHTML = "";
+          document.body.classList.remove("is-glitching");
+
+          crashLog.innerHTML = "";
+          crashOverrideBanner.classList.remove("is-visible");
+          crashScreen.classList.add("is-active", "is-blackout");
+        }, 620);
+
+        setTimeout(() => {
+          crashScreen.classList.remove("is-blackout");
+          appendCrashLine("[0.014] Onverwachte uitzondering in rad_uitkomst.js:42", "is-error");
+        }, 780);
+
+        setTimeout(() => {
+          appendCrashLine("[0.188] Ongeldig resultaat 'NIKS' voor gebruiker: michel", "is-error");
+        }, 1150);
+
+        setTimeout(() => {
+          appendCrashLine("[0.412] Geheugendump wordt voorbereid... wacht even...");
+        }, 1550);
+
+        setTimeout(() => {
+          appendCrashLine("[0.740] OVERRIDE: Michel is jarig! Nep-crash wordt afgebroken.", "is-override");
+          playTone(440, 0.08, "square", 0.04);
+        }, 2050);
+
+        // Fase 3: Ook het crashscherm glitcht uit elkaar naar de echte prijs
+        let postTearTimer = null;
+        setTimeout(() => {
+          document.body.classList.add("is-glitching");
+          tearLayer.classList.add("is-active");
+          crashOverrideBanner.classList.add("is-visible");
+          spawnTearBars();
+          playNoiseBurst(0.28, 0.07);
+
+          postTearTimer = setInterval(() => {
+            spawnTearBars();
+            playTone(130 + Math.random() * 480, 0.05, "sawtooth", 0.035);
+          }, 110);
+        }, 2380);
+
+        // Flits en onthulling van de echte voucher
+        setTimeout(() => {
+          if (postTearTimer) clearInterval(postTearTimer);
+          document.body.classList.remove("is-glitching");
+          tearLayer.classList.remove("is-active");
+          tearLayer.innerHTML = "";
+          crashScreen.classList.remove("is-active", "is-blackout");
+          crashOverrideBanner.classList.remove("is-visible");
+
+          crtFlash.classList.remove("is-active");
+          void crtFlash.offsetWidth;
+          crtFlash.classList.add("is-active");
+          revealVoucher();
+        }, 3280);
+      }
+
+      function populateVoucher() {
+        prizeTitleEl.textContent = CONFIG.prizeTitle;
+        claimHintEl.textContent = CONFIG.claimNote;
+        voucherCodeEl.textContent = CONFIG.voucherCode;
+
+        // Afbeelding instellen met veilige fallback als pad/URL nog placeholder of onbereikbaar is
+        const imageSource = String(CONFIG.prizeImage || "").trim();
+        const looksLikePlaceholder = !imageSource || imageSource.startsWith("[");
+
+        if (looksLikePlaceholder) {
+          prizeImageEl.style.display = "none";
+          prizeImageFallback.classList.add("is-visible");
+          prizeFallbackText.textContent = `Prijsafbeelding: ${imageSource}`;
+        } else {
+          prizeImageEl.style.display = "block";
+          prizeImageFallback.classList.remove("is-visible");
+          prizeImageEl.onerror = () => {
+            prizeImageEl.style.display = "none";
+            prizeImageFallback.classList.add("is-visible");
+            prizeFallbackText.textContent = `Afbeelding kon niet worden geladen (${imageSource})`;
+          };
+          prizeImageEl.src = imageSource;
+        }
+
+        // Mailto-link en tekstuele fallback opbouwen
+        const subjectText = CONFIG.emailSubject.replace("[PRIZE_TITLE]", CONFIG.prizeTitle);
+        const bodyText =
+          `Hoi!\n\n` +
+          `Ik heb de geheime woordzoeker-zin gevonden en het verjaardagsrad verslagen!\n` +
+          `Ik wil graag mijn prijs claimen:\n\n` +
+          `Gewonnen prijs: ${CONFIG.prizeTitle}\n` +
+          `Wachtwoord / code: ${CONFIG.voucherCode}\n` +
+          `Wanneer ik wil gaan: [vul hier je datum of film in]\n\n` +
+          `Groetjes,\nMichel`;
+
+        const mailtoHref =
+          `mailto:${encodeURIComponent(CONFIG.recipientEmail)}` +
+          `?subject=${encodeURIComponent(subjectText)}` +
+          `&body=${encodeURIComponent(bodyText)}`;
+
+        redeemBtn.setAttribute("href", mailtoHref);
+        emailFallbackNote.innerHTML =
+          `Opent je e-mailapp niet automatisch? Stuur dan zelf een bericht wanneer je wilt gaan naar ` +
+          `<strong>${escapeHtml(CONFIG.recipientEmail)}</strong> met wachtwoord ` +
+          `<strong>${escapeHtml(CONFIG.voucherCode)}</strong>.`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function revealVoucher() {
+        populateVoucher();
+        showScreen(voucherScreen);
+        playTone(523.25, 0.14, "triangle", 0.08);
+        setTimeout(() => playTone(659.25, 0.14, "triangle", 0.08), 110);
+        setTimeout(() => playTone(783.99, 0.18, "triangle", 0.09), 220);
+        setTimeout(() => playTone(1046.5, 0.35, "triangle", 0.09), 340);
+        launchConfetti();
+      }
+
+      copyCodeBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(CONFIG.voucherCode);
+          copyCodeBtn.textContent = "Gekopieerd!";
+          setTimeout(() => {
+            copyCodeBtn.textContent = "Kopieer code";
+          }, 2000);
+        } catch {
+          copyCodeBtn.textContent = "Selecteer handmatig";
+          setTimeout(() => {
+            copyCodeBtn.textContent = "Kopieer code";
+          }, 2200);
+        }
+      });
+
+      function launchConfetti() {
+        const ctx = confettiCanvas.getContext("2d");
+        if (!ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = window.innerWidth * dpr;
+        confettiCanvas.height = window.innerHeight * dpr;
+        ctx.scale(dpr, dpr);
+
+        const palette = ["#fbbf24", "#fde68a", "#2dd4bf", "#fb7185", "#60a5fa", "#ffffff"];
+        const pieces = Array.from({ length: 110 }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * window.innerHeight * 0.45,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          vx: (Math.random() - 0.5) * 3.2,
+          vy: 2.6 + Math.random() * 4.2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        }));
+
+        const start = performance.now();
+        const maxDuration = 3600;
+
+        function tick(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          const alpha = elapsed > maxDuration - 800
+            ? Math.max(0, (maxDuration - elapsed) / 800)
+            : 1;
+          ctx.globalAlpha = alpha;
+
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+
+          if (elapsed < maxDuration) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      spinBtn.addEventListener("click", spinWheel);
+      renderWheel();
+      populateVoucher();
+    })();
+  </script>
+</body>
+</html>
